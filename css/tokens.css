@@ -1,0 +1,440 @@
+/* ==========================================================================
+   DESIGN TOKENS — "Le banconote della tua vita"
+   --------------------------------------------------------------------------
+   Questo è il file CENTRALE del design system.
+   Ogni valore di tipografia, colore, bordo, ombra, movimento e spazio usato
+   dalla pagina vive qui dentro: `js/app.js` non contiene più valori letterali,
+   ma solo riferimenti `var(--nome-token)`.
+
+   Per cambiare l'aspetto della pagina si modifica SOLO questo file.
+
+   Indice
+     1.  Famiglie tipografiche
+     2.  Scala tipografica
+     3.  Pesi
+     4.  Spaziatura fra le lettere (tracking)
+     5.  Interlinea (leading)
+     6.  Opacità del testo
+     7.  Colori — inchiostro, carta, accenti
+     8.  Colori — scale di trasparenza
+     9.  Colori — semantici e di stato
+     10. Colori — illustrazioni
+     11. Palette banconote (colori-dato)
+     12. Raggi e bordi
+     13. Ombre
+     14. Movimento
+     15. Spazi e layout
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. FAMIGLIE TIPOGRAFICHE
+     ------------------------------------------------------------------------ */
+  --font-display: "Archivo", system-ui, sans-serif; /* titoli, numeri, etichette */
+  --font-body: "Lora", Georgia, serif; /* testo corrente, occhielli in corsivo */
+
+  /* ------------------------------------------------------------------------
+     2. SCALA TIPOGRAFICA
+     --font-scale è il moltiplicatore globale: portalo a 1.1 e TUTTI i testi
+     crescono del 10% mantenendo le proporzioni fra loro.
+     ------------------------------------------------------------------------ */
+  --font-scale: 1;
+
+  /* 2a. Display — titoli in Archivo, pesi 800/900, tracking negativo */
+  --fs-hero: clamp(calc(52px * var(--font-scale)), calc(11vw * var(--font-scale)), calc(168px * var(--font-scale)));
+  --fs-year: clamp(calc(80px * var(--font-scale)), calc(16vw * var(--font-scale)), calc(240px * var(--font-scale)));
+  --fs-year-mobile: clamp(calc(56px * var(--font-scale)), calc(20vw * var(--font-scale)), calc(240px * var(--font-scale)));
+  --fs-h2: clamp(calc(32px * var(--font-scale)), calc(5.5vw * var(--font-scale)), calc(84px * var(--font-scale)));
+  --fs-h3: clamp(calc(28px * var(--font-scale)), calc(4.5vw * var(--font-scale)), calc(68px * var(--font-scale)));
+  --fs-h4: clamp(calc(28px * var(--font-scale)), calc(3.6vw * var(--font-scale)), calc(52px * var(--font-scale)));
+  --fs-h5: clamp(calc(26px * var(--font-scale)), calc(3.5vw * var(--font-scale)), calc(52px * var(--font-scale)));
+  --fs-h6: clamp(calc(18px * var(--font-scale)), calc(2vw * var(--font-scale)), calc(26px * var(--font-scale)));
+  --fs-numeral: calc(80px * var(--font-scale)); /* "01 02 03" delle card */
+  --fs-card-title: calc(20px * var(--font-scale));
+
+  /* 2b. Dati in evidenza */
+  --fs-stat: clamp(calc(30px * var(--font-scale)), calc(3vw * var(--font-scale)), calc(52px * var(--font-scale)));
+  --fs-total: clamp(calc(22px * var(--font-scale)), calc(2.8vw * var(--font-scale)), calc(40px * var(--font-scale)));
+  --fs-total-mobile: clamp(calc(26px * var(--font-scale)), calc(9vw * var(--font-scale)), calc(40px * var(--font-scale)));
+  --fs-nav-year: calc(20px * var(--font-scale)); /* anno nella barra sticky */
+  --fs-note-denom: calc(28px * var(--font-scale)); /* taglio sulla banconota segnaposto */
+
+  /* 2c. Testo corrente — Lora */
+  --fs-lead: clamp(calc(20px * var(--font-scale)), calc(2.8vw * var(--font-scale)), calc(42px * var(--font-scale)));
+  --fs-body-xl: clamp(calc(18px * var(--font-scale)), calc(1.55vw * var(--font-scale)), calc(23px * var(--font-scale)));
+  --fs-body-intro: clamp(calc(17px * var(--font-scale)), calc(1.45vw * var(--font-scale)), calc(22px * var(--font-scale)));
+  --fs-body-lg: calc(19px * var(--font-scale));
+  --fs-body: calc(18px * var(--font-scale));
+  --fs-body-sm: calc(17px * var(--font-scale));
+  --fs-body-xs: calc(15.5px * var(--font-scale));
+  --fs-caption: calc(15px * var(--font-scale));
+  --fs-caption-sm: calc(13.5px * var(--font-scale));
+  --fs-micro: calc(12.5px * var(--font-scale));
+
+  /* 2d. Etichette / occhielli — Archivo maiuscolo, tracking positivo
+     Sono i "sottotitoli" tipo FINALISTA A · CULTURA EUROPEA, LA TERZA SERIE,
+     APPROFONDIMENTO, LIRA ITALIANA. */
+  --fs-label-xl: calc(14.5px * var(--font-scale));
+  --fs-label-lg: calc(13.5px * var(--font-scale));
+  --fs-label: calc(13px * var(--font-scale));
+  --fs-label-sm: calc(12px * var(--font-scale));
+  --fs-label-xs: calc(11px * var(--font-scale));
+  --fs-label-2xs: calc(9.5px * var(--font-scale));
+
+  /* 2e. Casi speciali — misure vincolate da uno spazio fisso */
+  --fs-bubble: calc(11px * var(--font-scale)); /* fumetto "Nel 1980 avevo in tasca..." */
+  --fs-badge: calc(12px * var(--font-scale)); /* contatore "× 2", spunta ✓ */
+  --fs-control: calc(13.5px * var(--font-scale)); /* bottoni segmentati del grafico */
+  --fs-icon: calc(18px * var(--font-scale)); /* × di chiusura */
+  --fs-icon-sm: calc(12px * var(--font-scale)); /* ↓, 📈 */
+
+  /* 2f. Testi dentro gli SVG (grafici e banconote disegnate).
+     Sono in unità utente del viewBox: NON seguono --font-scale, altrimenti
+     escono dai tracciati. */
+  --fs-chart-axis: 14px;
+  --fs-chart-tick: 12px;
+  --fs-chart-unit: 7px;
+  --fs-chart-note: 8px;
+  --fs-note-face-label: 10px;
+  --fs-note-face-name: 8.5px;
+  --fs-note-face-value: 14px;
+
+  /* ------------------------------------------------------------------------
+     3. PESI
+     ------------------------------------------------------------------------ */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+  --fw-black: 900;
+
+  /* ------------------------------------------------------------------------
+     4. SPAZIATURA FRA LE LETTERE
+     ------------------------------------------------------------------------ */
+  --tracking-tighter: -0.05em;
+  --tracking-tight: -0.04em;
+  --tracking-snug: -0.03em;
+  --tracking-slight: -0.02em;
+  --tracking-normal: 0.01em;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.06em;
+  --tracking-caps-sm: 0.1em;
+  --tracking-caps: 0.12em;
+  --tracking-caps-md: 0.14em;
+  --tracking-caps-lg: 0.16em;
+  --tracking-caps-xl: 0.18em;
+  --tracking-caps-2xl: 0.2em;
+  --tracking-caps-3xl: 0.22em;
+
+  /* ------------------------------------------------------------------------
+     5. INTERLINEA
+     ------------------------------------------------------------------------ */
+  --leading-hero: 0.8;
+  --leading-display: 0.84;
+  --leading-display-md: 0.88;
+  --leading-display-lg: 0.9;
+  --leading-display-xl: 0.92;
+  --leading-display-sm: 0.85;
+  --leading-display-2xl: 0.95;
+  --leading-flat: 1;
+  --leading-snug: 1.2;
+  --leading-tight: 1.3;
+  --leading-label: 1.5;
+  --leading-compact: 1.55;
+  --leading-normal: 1.6;
+  --leading-body: 1.65;
+  --leading-relaxed: 1.7;
+  --leading-loose: 1.75;
+
+  /* ------------------------------------------------------------------------
+     6. OPACITÀ DEL TESTO
+     ------------------------------------------------------------------------ */
+  --text-faint: 0.5;
+  --text-muted: 0.62;
+  --text-subtle: 0.65;
+  --text-secondary: 0.7;
+  --text-soft: 0.75;
+  --text-strong: 0.8;
+  --text-emphasis: 0.85;
+
+  /* ------------------------------------------------------------------------
+     7. COLORI — INCHIOSTRO, CARTA, ACCENTI
+     ------------------------------------------------------------------------ */
+  --color-ink: #1a1208; /* testo e tratto principale */
+  --color-ink-deep: #0e0b08; /* fondo delle sezioni scure */
+  --color-night: #111111; /* tratto delle illustrazioni su carta */
+
+  --color-paper: #f0e8d5; /* fondo principale */
+  --color-paper-warm: #efe7da;
+  --color-paper-light: #f5f0e6;
+  --color-paper-deep: #e8dec9;
+  --color-white: #ffffff;
+
+  --color-accent: oklch(0.6 0.13 78); /* oro: totale, anno, elementi attivi */
+  --color-accent-ink: #8b5700; /* oro scuro: occhielli e didascalie */
+  --color-on-accent: #f0e8d5; /* testo sopra l'accento pieno */
+
+  --color-concept-rivers: #3e668f; /* finalisti tema "fiumi e uccelli" */
+  --color-concept-culture: #8a542d; /* finalisti tema "cultura europea" */
+
+  /* ------------------------------------------------------------------------
+     8. COLORI — SCALE DI TRASPARENZA
+     ------------------------------------------------------------------------ */
+  --color-ink-04: rgba(26, 18, 8, 0.04);
+  --color-ink-05: rgba(26, 18, 8, 0.05);
+  --color-ink-06: rgba(26, 18, 8, 0.06);
+  --color-ink-08: rgba(26, 18, 8, 0.08);
+  --color-ink-10: rgba(26, 18, 8, 0.1);
+  --color-ink-12: rgba(26, 18, 8, 0.12);
+  --color-ink-15: rgba(26, 18, 8, 0.15);
+  --color-ink-20: rgba(26, 18, 8, 0.2);
+  --color-ink-25: rgba(26, 18, 8, 0.25);
+  --color-ink-50: rgba(26, 18, 8, 0.5);
+  --color-ink-72: rgba(26, 18, 8, 0.72);
+
+  --color-paper-25: rgba(240, 232, 213, 0.25);
+  --color-paper-94: rgba(240, 232, 213, 0.94); /* barra sticky */
+  --color-paper-warm-05: rgba(239, 231, 218, 0.05);
+  --color-paper-warm-62: rgba(239, 231, 218, 0.62);
+
+  --color-white-25: rgba(255, 255, 255, 0.25);
+  --color-white-35: rgba(255, 255, 255, 0.35);
+  --color-white-55: rgba(255, 255, 255, 0.55);
+  --color-white-90: rgba(255, 255, 255, 0.9);
+
+  --color-shadow-14: rgba(0, 0, 0, 0.14);
+  --color-shadow-15: rgba(0, 0, 0, 0.15);
+  --color-shadow-18: rgba(0, 0, 0, 0.18);
+  --color-shadow-20: rgba(0, 0, 0, 0.2);
+  --color-shadow-24: rgba(0, 0, 0, 0.24);
+  --color-shadow-28: rgba(0, 0, 0, 0.28);
+  --color-shadow-30: rgba(0, 0, 0, 0.3);
+  --color-shadow-35: rgba(0, 0, 0, 0.35);
+  --color-shadow-80: rgba(0, 0, 0, 0.8);
+
+  --color-overlay: rgba(12, 9, 6, 0.88); /* velo dietro le modali */
+
+  /* ------------------------------------------------------------------------
+     9. COLORI — SEMANTICI E DI STATO
+     ------------------------------------------------------------------------ */
+  --color-negative: #8e3a25; /* variazione in calo */
+  --color-positive: #345e36; /* variazione in crescita */
+
+  /* ------------------------------------------------------------------------
+     10. COLORI — ILLUSTRAZIONI
+     ------------------------------------------------------------------------ */
+  --illus-skin: #ddb896;
+  --illus-skin-shadow: #5c3d1e;
+  --illus-hair: #684429;
+  --illus-hair-dark: #664328;
+  --illus-highlight: #f7f5df;
+  --illus-frame: #f7f2e8;
+  --illus-coin: #e8b84b;
+  --illus-coin-shadow: #c8842a;
+  --illus-coin-gold: #f0c040;
+  --illus-water: #6a9fc8;
+  --illus-water-deep: #4a80a8;
+  --illus-water-light: #c8e8f0;
+  --illus-water-dark: #3a6080;
+  --illus-paper-aged: #d8d0b8;
+  --illus-paper-grey: #c2baaa;
+  --illus-note-default: #dcc7a8; /* banconota senza colore assegnato */
+
+  /* colori delle quattro serie del grafico prodotti */
+  --chart-series-1: #cba3b3;
+  --chart-series-2: #a8c29c;
+  --chart-series-3: #94aac9;
+  --chart-series-4: #c3ad7c;
+  --chart-line: #c9a67e;
+
+  /* ------------------------------------------------------------------------
+     11. PALETTE BANCONOTE (colori-dato)
+     Colore di ciascun taglio nelle varie viste. Cambiando questi token
+     cambia il colore delle banconote disegnate.
+     ------------------------------------------------------------------------ */
+  /* 11a. Lire — banconote nel portafoglio */
+  --note-lira-500: #e4d9c2;
+  --note-lira-1000: #dcc7a8;
+  --note-lira-2000: #cfd9c6;
+  --note-lira-5000: #d9c4cb;
+  --note-lira-10000: #c9d2de;
+  --note-lira-20000: #d8cbb4;
+  --note-lira-50000: #c6cfc4;
+  --note-lira-100000: #ddcab6;
+  --note-lira-500000: #cbc6da;
+
+  /* 11b. Euro — banconote nel portafoglio */
+  --note-euro-5: #d8d5d0;
+  --note-euro-10: #e0c0b6;
+  --note-euro-20: #bfcbdd;
+  --note-euro-50: #e4c79f;
+  --note-euro-100: #bdd2bc;
+  --note-euro-200: #ded3ac;
+  --note-euro-500: #d6c7e0;
+
+  /* 11c. Euro — colori ufficiali usati nelle icone di taglio */
+  --note-icon-5: #6b6b6b;
+  --note-icon-10: #9b2b22;
+  --note-icon-20: #1a5090;
+  --note-icon-50: #c06820;
+  --note-icon-100: #2e6438;
+  --note-icon-200: #8a6a1e;
+
+  /* 11d. Finalisti della terza serie — un colore per taglio */
+  --finalist-a-5: #8aaf6a;
+  --finalist-a-10: #d4a040;
+  --finalist-a-20: #6a98c8;
+  --finalist-a-50: #d4873a;
+  --finalist-a-100: #8a6ac8;
+  --finalist-a-200: #c8584a;
+
+  --finalist-b-5: #7aaf78;
+  --finalist-b-10: #c8a838;
+  --finalist-b-20: #5a8ec0;
+  --finalist-b-50: #c87c30;
+  --finalist-b-100: #7a60c0;
+  --finalist-b-200: #c04840;
+
+  --finalist-c-5: #90b870;
+  --finalist-c-10: #dca840;
+  --finalist-c-20: #70a0d0;
+  --finalist-c-50: #d8903a;
+  --finalist-c-100: #9070d0;
+  --finalist-c-200: #d06050;
+
+  --finalist-d-5: #82a860;
+  --finalist-d-10: #cca038;
+  --finalist-d-20: #6298c8;
+  --finalist-d-50: #cc8232;
+  --finalist-d-100: #8268c8;
+  --finalist-d-200: #c85048;
+
+  --finalist-e-5: #88b068;
+  --finalist-e-10: #d4a840;
+  --finalist-e-20: #68a0cc;
+  --finalist-e-50: #d48838;
+  --finalist-e-100: #8870cc;
+  --finalist-e-200: #cc5848;
+
+  --finalist-f-5: #80a860;
+  --finalist-f-10: #caa038;
+  --finalist-f-20: #60a0c8;
+  --finalist-f-50: #ca8030;
+  --finalist-f-100: #8068c8;
+  --finalist-f-200: #c85040;
+
+  --finalist-g-5: #8ab068;
+  --finalist-g-10: #d6a840;
+  --finalist-g-20: #6aa0ce;
+  --finalist-g-50: #d68838;
+  --finalist-g-100: #8a70ce;
+  --finalist-g-200: #ce5a4a;
+
+  --finalist-h-5: #7caa62;
+  --finalist-h-10: #c8a238;
+  --finalist-h-20: #629acc;
+  --finalist-h-50: #c87c30;
+  --finalist-h-100: #8068cc;
+  --finalist-h-200: #c84e40;
+
+  --finalist-i-5: #86ae66;
+  --finalist-i-10: #d2a63e;
+  --finalist-i-20: #669ecc;
+  --finalist-i-50: #d28636;
+  --finalist-i-100: #866ecc;
+  --finalist-i-200: #cc5646;
+
+  --finalist-j-5: #7eac64;
+  --finalist-j-10: #cca43e;
+  --finalist-j-20: #649cca;
+  --finalist-j-50: #cc8434;
+  --finalist-j-100: #846cca;
+  --finalist-j-200: #ca5444;
+
+  /* ------------------------------------------------------------------------
+     12. RAGGI E BORDI
+     ------------------------------------------------------------------------ */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 20px;
+  --radius-full: 50%;
+
+  --border-hairline: 1px;
+  --border-thin: 1.5px;
+  --border-thick: 2.5px;
+
+  --slider-track-height: 2px; /* cursore dell'anno */
+  --slider-thumb-size: 20px;
+
+  /* ------------------------------------------------------------------------
+     13. OMBRE
+     ------------------------------------------------------------------------ */
+  --shadow-note: 0px 2px 8px 0px var(--color-shadow-18);
+  --shadow-note-hover: 0px 8px 24px var(--color-shadow-28);
+  --shadow-card: 0 8px 32px var(--color-shadow-15);
+  --shadow-badge: 0 2px 8px var(--color-shadow-35);
+  --shadow-badge-sm: 0 2px 6px var(--color-shadow-30);
+  --shadow-chip: 0 3px 10px var(--color-shadow-20);
+  --shadow-modal: 0 12px 60px var(--color-shadow-35);
+  --shadow-stage: 0 60px 120px var(--color-shadow-80);
+  --shadow-lift: 0 10px 30px var(--color-shadow-14);
+  --shadow-lift-hover: 0 18px 44px var(--color-shadow-24);
+
+  /* ------------------------------------------------------------------------
+     14. MOVIMENTO
+     --motion-note-hover governa la banconota che si solleva al passaggio del
+     mouse: alzalo per renderla più lenta, abbassalo per accelerarla.
+     ------------------------------------------------------------------------ */
+  --motion-note-hover: 1.15s; /* sollevamento in hover */
+  --motion-note-hover-out: 0.95s; /* rientro quando il mouse esce */
+  --motion-note-shadow: 0.7s; /* ombra che accompagna l'hover */
+  --motion-note-flight: 0.6s; /* volo della banconota dentro/fuori dal portafoglio */
+  --motion-flip: 0.6s; /* ribaltamento fronte/retro */
+  --motion-section: 0.6s; /* comparse di sezione */
+  --motion-reveal: 0.5s;
+  --motion-ui: 0.25s; /* bottoni, chip, hover dell'interfaccia */
+  --motion-ui-fast: 0.2s;
+
+  --ease-note: cubic-bezier(0.2, 0.9, 0.25, 1); /* morbido, senza rimbalzo */
+  --ease-soft: cubic-bezier(0.4, 0.2, 0.2, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --motion-section-fade: 0.7s; /* comparsa in dissolvenza delle sezioni */
+  --flip-perspective: 1000px; /* profondita' del ribaltamento banconota */
+
+  /* ------------------------------------------------------------------------
+     15. SPAZI E LAYOUT
+     ------------------------------------------------------------------------ */
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-4-5: 18px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 34px;
+  --space-12: 48px;
+
+  --layout-max-width: 1440px; /* larghezza massima del contenuto */
+  --layout-modal: 980px; /* larghezza della modale di approfondimento */
+  --layout-modal-sm: 760px; /* larghezza della modale prodotto */
+
+  /* misure di lettura: quanto sono larghi i blocchi di testo */
+  --layout-measure: 68ch;
+  --measure-lg: 72ch;
+  --measure-md: 44ch;
+  --measure-sm: 34ch;
+  --measure-xs: 24ch;
+
+  --note-width: 260px; /* banconota nella fila del portafoglio */
+  --note-height: 134px;
+  --note-hover-lift: -142px; /* quanto si solleva al passaggio del mouse */
+}
